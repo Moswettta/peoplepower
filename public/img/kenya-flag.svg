@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Flag of Kenya">
+  <rect width="900" height="600" fill="#000"/>
+  <rect y="200" width="900" height="200" fill="#922529"/>
+  <rect y="400" width="900" height="200" fill="#008C51"/>
+  <rect y="180" width="900" height="20" fill="#fff"/>
+  <rect y="400" width="900" height="20" fill="#fff"/>
+  <!-- Simplified Maasai shield + spears (stylized) -->
+  <g transform="translate(450,300)">
+    <line x1="-90" y1="-110" x2="90" y2="110" stroke="#fff" stroke-width="10"/>
+    <line x1="90" y1="-110" x2="-90" y2="110" stroke="#fff" stroke-width="10"/>
+    <ellipse cx="0" cy="0" rx="55" ry="85" fill="#922529" stroke="#fff" stroke-width="8"/>
+    <ellipse cx="0" cy="0" rx="28" ry="50" fill="#000"/>
+    <rect x="-8" y="-70" width="16" height="140" fill="#fff" rx="4"/>
+  </g>
+</svg>
