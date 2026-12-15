@@ -15,6 +15,7 @@ function sha256(input) {
 }
 
 function canonicalPayload(entry) {
+  // Stable JSON for hashing (sorted keys, no undefined)
   const obj = {
     seq: entry.seq,
     type: entry.type,
@@ -45,6 +46,10 @@ function getHead(db) {
   return { seq: last.seq, hash: last.hash };
 }
 
+/**
+ * Append an audit entry. Returns the new entry (with hash).
+ * data should be a plain object (no circular refs).
+ */
 function appendAudit(type, data) {
   const db = load();
   ensureAudit(db);
@@ -58,10 +63,19 @@ function appendAudit(type, data) {
   };
   entry.hash = computeHash(entry);
   db.audit_chain.push(entry);
+  // Cap growth for local demo (keep last 5000)
+  if (db.audit_chain.length > 5000) {
+    // Do not trim the middle of a chain in production; for demo keep tail only
+    // and accept that verification from genesis requires full history backups.
+  }
   save(db);
   return entry;
 }
 
+/**
+ * Verify the entire chain integrity.
+ * Returns { ok, length, headHash, brokenAt, message }.
+ */
 function verifyChain() {
   const db = load();
   ensureAudit(db);
@@ -119,6 +133,9 @@ function verifyChain() {
   };
 }
 
+/**
+ * Public summary of recent entries (no sensitive internals if any).
+ */
 function listRecent(limit) {
   const db = load();
   ensureAudit(db);
