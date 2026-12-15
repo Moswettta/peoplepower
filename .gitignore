@@ -1,0 +1,8 @@
+node_modules/
+data/store.json
+data/store.json.tmp
+public/uploads/*
+!public/uploads/.gitkeep
+.env
+*.log
+.DS_Store
