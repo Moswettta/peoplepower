@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrator | Women in Tech (WIT)</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/img/kenya-flag.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="header admin-login-header">
+    <div class="logo-area"><div class="logo-mark" aria-hidden="true">WIT</div><div class="logo-text">Women<span>in Tech</span></div></div>
+    <div class="admin-header-title">Administrator Portal</div>
+  </header>
+
+  <main id="login-view" class="main admin-login-main">
+    <div class="card auth-panel">
+      <h2>Administrator login</h2>
+      <p class="security-note">Administrator access is protected by a username and password.</p>
+      <div id="admin-msg" class="message hidden"></div>
+      <form id="admin-login">
+        <div class="form-group"><label for="user">Username</label><input id="user" required autocomplete="username"></div>
+        <div class="form-group"><label for="pass">Password</label><input id="pass" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Sign in</button>
+      </form>
+      <p class="security-note" style="margin-top:14px;"><a href="/">Return to WIT</a></p>
+    </div>
+  </main>
+
+  <div id="dash-view" class="admin-shell hidden">
+    <aside class="admin-side">
+      <div class="admin-side-brand">Women in Tech (WIT)</div>
+      <div class="admin-side-subtitle">Administrator</div>
+      <a href="#" data-panel="overview" class="active">Overview</a>
+      <a href="#" data-panel="submissions">Submissions</a>
+      <a href="#" data-panel="users">Users</a>
+      <a href="#" data-panel="reports">Reports</a>
+      <a href="#" data-panel="locations">Locations</a>
+      <a href="#" data-panel="audit">Audit chain</a>
+      <a href="#" data-panel="security">Security log</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" style="width:100%;margin-top:10px;">Light</button>
+      <button id="admin-logout" class="btn btn-secondary btn-sm" style="margin-top:20px;width:100%;" type="button">Logout</button>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-content-header">
+        <div><strong>WIT Administration</strong><span id="admin-user-label" class="admin-user-label"></span></div>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print current page</button>
+      </header>
+
+      <div id="panel-overview" class="admin-panel">
+        <h2>Overview</h2>
+        <div class="stat-row" id="stats"></div>
+        <div class="card"><div id="sys-info" style="font-size:13px;color:var(--muted);"></div></div>
+      </div>
+
+      <div id="panel-submissions" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Submissions</h2><button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print submissions</button></div>
+        <div class="workflow"><span class="active">Intake</span><span>Review</span><span>Approval</span></div>
+        <div class="card table-wrapper"><table><thead><tr><th>Station</th><th>Location</th><th>Candidate results</th><th>Total</th><th>Stage</th><th>Action</th><th>At</th></tr></thead><tbody id="adm-subs"></tbody></table></div>
+      </div>
+
+      <div id="panel-users" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Users</h2><button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print users</button></div>
+        <div class="admin-grid-3">
+          <div class="card">
+            <h3>Add workflow user</h3>
+            <p class="security-note">Create an operational account and assign Intake, Review, or Approval access.</p>
+            <div id="user-msg" class="message hidden"></div>
+            <form id="add-user-form">
+              <div class="form-group"><label>Full name</label><input name="full_name" required></div>
+              <div class="form-group"><label>Email</label><input name="email" type="email" required></div>
+              <div class="form-group"><label>Password</label><input name="password" type="password" minlength="8" required></div>
+              <div class="form-group"><label>Phone</label><input name="phone"></div>
+              <div class="form-group"><label>Role</label><select name="role" required><option value="intake">Intake user</option><option value="reviewer">Review user</option><option value="approver">Approval user</option></select></div>
+              <button class="btn btn-primary" type="submit">Create user</button>
+            </form>
+          </div>
+          <div class="card" style="grid-column:span 2;">
+            <h3>Registered users</h3>
+            <div class="card table-wrapper"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th></tr></thead><tbody id="adm-users"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-reports" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Reports</h2></div>
+        <div class="card"><div id="reports-content">Loading...</div></div>
+      </div>
+
+      <div id="panel-locations" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Locations</h2></div>
+        <div class="card"><div id="locations-content">Loading...</div></div>
+      </div>
+
+      <div id="panel-audit" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Audit chain</h2></div>
+        <div class="card"><div id="audit-status"></div><div id="audit-recent" class="table-wrapper"></div></div>
+      </div>
+
+      <div id="panel-security" class="admin-panel hidden">
+        <div class="panel-heading"><h2>Security log</h2></div>
+        <div class="card table-wrapper"><table><thead><tr><th>Event</th><th>Details</th><th>IP</th><th>At</th></tr></thead><tbody id="sec-log"></tbody></table></div>
+      </div>
+
+      <footer class="admin-footer">Women in Tech (WIT) Administrator Portal</footer>
+    </div>
+  </div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
