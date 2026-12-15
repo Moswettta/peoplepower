@@ -14,12 +14,9 @@ const fs = require('fs');
  * Validate that candidate votes sum correctly.
  * Returns { ok, totalValid, message }.
  */
-function validateVoteTotals({ ruto, odinga, other, rejected, declaredTotal }) {
-  const a = Math.max(0, parseInt(ruto, 10) || 0);
-  const b = Math.max(0, parseInt(odinga, 10) || 0);
-  const c = Math.max(0, parseInt(other, 10) || 0);
+function validateVoteTotals({ candidateTotal, rejected, declaredTotal }) {
+  const sum = Math.max(0, parseInt(candidateTotal, 10) || 0);
   const rej = Math.max(0, parseInt(rejected, 10) || 0);
-  const sum = a + b + c;
 
   if (sum > 5000) {
     return { ok: false, totalValid: sum, message: 'Total votes exceed reasonable station limit' };
@@ -31,12 +28,7 @@ function validateVoteTotals({ ruto, odinga, other, rejected, declaredTotal }) {
       return {
         ok: false,
         totalValid: sum,
-        message:
-          'Candidate votes (' +
-          sum +
-          ') do not match declared total valid votes (' +
-          declared +
-          ')'
+        message: 'Candidate votes (' + sum + ') do not match declared total valid votes (' + declared + ')'
       };
     }
   }
@@ -84,6 +76,7 @@ async function extractFromImage(filePath) {
     return { ok: false, error: 'File not found', text: '', fields: null };
   }
 
+  // Optional external providers via env (stub interfaces)
   const provider = (process.env.OCR_PROVIDER || 'tesseract').toLowerCase();
 
   if (provider === 'google' || provider === 'gemini' || provider === 'textract') {
