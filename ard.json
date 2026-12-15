@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "name": "Women in Tech (WIT)",
+  "description": "Independent citizen Form 34A verification and parallel tally platform for Kenya. Not affiliated with IEBC.",
+  "url": "http://localhost:3000/",
+  "resources": [
+    {
+      "type": "website",
+      "url": "http://localhost:3000/",
+      "title": "Women in Tech (WIT) Kenya"
+    },
+    {
+      "type": "documentation",
+      "url": "https://github.com/Moswettta/peoplepower",
+      "title": "Source repository"
+    }
+  ]
+}

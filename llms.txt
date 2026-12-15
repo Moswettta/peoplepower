@@ -1,0 +1,17 @@
+# Women in Tech (WIT) Kenya
+
+Independent citizen Form 34A verification and parallel tally platform for Kenya. Not affiliated with IEBC.
+
+## About
+
+- [Home](http://localhost:3000/): Citizen Form 34A uploads, parallel tally, public downloads
+- [Results](http://localhost:3000/#results): Public crowdsourced Form 34A submissions
+- [About](http://localhost:3000/#about): Mission, security features, audit trail
+
+## Important
+
+Women in Tech (WIT) does not declare official election results. Official results are determined solely by the Independent Electoral and Boundaries Commission (IEBC) under Kenyan law.
+
+## Contact / Source
+
+- GitHub: https://github.com/Moswettta/peoplepower

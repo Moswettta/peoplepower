@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Women in Tech (WIT)</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/img/kenya-flag.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="login-view" class="main" style="max-width:420px;margin:60px auto;">
+    <div class="card">
+      <h2>Admin console</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Sign in with your admin username and password.</p>
+      <div id="admin-msg" class="message hidden"></div>
+      <form id="admin-login">
+        <div class="form-group"><label for="user">Username</label><input id="user" required autocomplete="username"></div>
+        <div class="form-group"><label for="pass">Password</label><input id="pass" type="password" required autocomplete="current-password"></div>
+        <div class="form-group hidden" id="totp-group">
+          <label for="totp">Authenticator code</label>
+          <input id="totp" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6-digit code">
+          <p style="font-size:12px;color:var(--muted);margin-top:6px;">Enter the code from Google Authenticator.</p>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Sign in</button>
+      </form>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px;"><a href="/">Back to site</a></p>
+    </div>
+  </div>
+
+  <div id="dash-view" class="admin-shell hidden">
+    <aside class="admin-side">
+      <h1>WIT Admin</h1>
+      <a href="#" data-panel="overview" class="active">Overview</a>
+      <a href="#" data-panel="submissions">Submissions</a>
+      <a href="#" data-panel="candidates">Candidates</a>
+      <a href="#" data-panel="agents">Agents</a>
+      <a href="#" data-panel="audit">Audit chain</a>
+      <a href="#" data-panel="security">Security log</a>
+      <a href="#" data-panel="authenticator">Authenticator</a>
+      <button id="admin-logout" class="btn btn-secondary btn-sm" style="margin-top:20px;width:100%;" type="button">Logout</button>
+    </aside>
+    <div class="admin-main">
+      <div id="panel-overview" class="admin-panel">
+        <h2 style="margin-bottom:14px;">Overview</h2>
+        <div class="stat-row" id="stats"></div>
+        <div class="card"><div id="sys-info" style="font-size:13px;color:var(--muted);"></div></div>
+      </div>
+      <div id="panel-submissions" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Submissions</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Move records through <strong>Intake → Review → Approval</strong>. Approved records are included in the public tally.</p>
+        <div class="card table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Location</th>
+                <th>Valid</th>
+                <th>Stage</th>
+                <th>Status</th>
+                <th>At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-subs"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="panel-candidates" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Candidates</h2>
+        <div class="card">
+          <form id="candidate-form" enctype="multipart/form-data">
+            <div class="form-row">
+              <div class="form-group"><label for="candidate-name">Candidate name *</label><input id="candidate-name" required></div>
+              <div class="form-group"><label for="candidate-party">Party</label><input id="candidate-party" placeholder="Party name / abbreviation"></div>
+            </div>
+            <div class="form-group"><label for="candidate-photo">Candidate picture</label><input id="candidate-photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+            <button class="btn btn-primary" type="submit">Add candidate</button>
+          </form>
+        </div>
+        <div class="card table-wrapper"><table><thead><tr><th>Photo</th><th>Name</th><th>Party</th><th>Active</th><th>Action</th></tr></thead><tbody id="adm-candidates"></tbody></table></div>
+      </div>
+      <div id="panel-agents" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Agents</h2>
+        <div class="card table-wrapper"><table><thead><tr><th>Name</th><th>Email</th><th>County</th><th>Created</th></tr></thead><tbody id="adm-agents"></tbody></table></div>
+      </div>
+      <div id="panel-audit" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Audit chain</h2>
+        <div class="card" id="adm-audit-status" style="font-size:13px;margin-bottom:12px;"></div>
+        <div class="card table-wrapper"><table><thead><tr><th>Seq</th><th>Type</th><th>At</th><th>Hash</th></tr></thead><tbody id="adm-audit"></tbody></table></div>
+      </div>
+      <div id="panel-security" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Security log</h2>
+        <div class="card table-wrapper"><table><thead><tr><th>Event</th><th>IP</th><th>At</th><th>Details</th></tr></thead><tbody id="adm-sec"></tbody></table></div>
+      </div>
+      <div id="panel-authenticator" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Google Authenticator</h2>
+        <div class="card">
+          <div id="totp-status" style="font-size:14px;margin-bottom:14px;color:var(--muted);"></div>
+          <div id="totp-setup-area">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+              Authenticator is optional. Enable it to require a 6-digit code from Google Authenticator on each admin login.
+            </p>
+            <button type="button" class="btn btn-primary" id="btn-totp-start">Set up Authenticator</button>
+            <div id="totp-pending" class="hidden" style="margin-top:16px;">
+              <p style="font-size:13px;margin-bottom:12px;"><strong>1.</strong> Open Google Authenticator and tap <strong>+</strong> then <strong>Scan a QR code</strong>.</p>
+              <div style="text-align:center;margin:16px 0;padding:12px;background:#fff;border-radius:10px;display:inline-block;">
+                <img id="totp-qr" alt="Authenticator QR code" width="200" height="200" style="display:block;">
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Cannot scan? Enter this key manually (time-based):</p>
+              <code id="totp-secret" style="display:block;word-break:break-all;margin-bottom:14px;font-size:13px;"></code>
+              <p style="font-size:13px;margin-bottom:8px;"><strong>2.</strong> Google Authenticator will show a 6-digit code that changes every 30 seconds. Enter it below to finish setup.</p>
+              <div class="form-group">
+                <label for="totp-confirm">Authenticator code</label>
+                <input id="totp-confirm" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-totp-confirm">Confirm and enable</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

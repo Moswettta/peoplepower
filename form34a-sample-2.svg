@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#f7f7f2"/>
+  <rect x="20" y="20" width="560" height="760" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="300" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold">REPUBLIC OF KENYA</text>
+  <text x="300" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="14">INDEPENDENT ELECTORAL AND BOUNDARIES COMMISSION</text>
+  <text x="300" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold">FORM 34A — SAMPLE 2</text>
+  <text x="40" y="170" font-family="Arial,sans-serif" font-size="13">Polling Station: SAMPLE-02</text>
+  <text x="40" y="200" font-family="Arial,sans-serif" font-size="13">This is a DEMO sample Form 34A for PeoplePower testing only.</text>
+  <text x="40" y="230" font-family="Arial,sans-serif" font-size="13">Not an official IEBC document. Crowdsourced parallel tally demo.</text>
+  <rect x="40" y="280" width="520" height="200" fill="#fff" stroke="#333"/>
+  <text x="50" y="310" font-family="Arial,sans-serif" font-size="13">Candidate A: ........</text>
+  <text x="50" y="340" font-family="Arial,sans-serif" font-size="13">Candidate B: ........</text>
+  <text x="50" y="370" font-family="Arial,sans-serif" font-size="13">Other: ........</text>
+  <text x="50" y="400" font-family="Arial,sans-serif" font-size="13">Rejected: ........</text>
+  <text x="50" y="430" font-family="Arial,sans-serif" font-size="13">Total valid: ........</text>
+  <text x="40" y="520" font-family="Arial,sans-serif" font-size="12" fill="#555">PeoplePower demo sample file #2</text>
+</svg>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /uploads/
+
+Sitemap: http://localhost:3000/sitemap.xml
